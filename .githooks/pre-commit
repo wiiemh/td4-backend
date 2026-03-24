@@ -1,0 +1,12 @@
+#!/bin/bash
+
+echo "🔍 Exécution des tests avant commit..."
+docker compose run --rm php php bin/phpunit
+
+if [ $? -ne 0 ]; then
+    echo "❌ Les tests ont échoué. Commit annulé."
+    exit 1
+fi
+
+echo "✅ Tous les tests passent!"
+exit 0

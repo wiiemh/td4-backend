@@ -1,0 +1,14 @@
+#!/bin/bash
+
+echo "🧪 Exécution de la suite complète de tests..."
+docker compose run --rm php php bin/phpunit
+docker compose run --rm php php vendor/bin/phpcs --standard=PSR12 src
+docker compose run --rm php php vendor/bin/phpstan analyse src
+
+if [ $? -ne 0 ]; then
+    echo "❌ Les vérifications ont échoué. Push annulé."
+    exit 1
+fi
+
+echo "✅ Toutes les vérifications passent!"
+exit 0

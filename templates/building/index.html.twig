@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Buildings{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h1>Bâtiments</h1>
+
+    {% if buildings %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Adresse</th>
+                    <th>Étages</th>
+                    <th>Personnes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for building in buildings %}
+                    <tr>
+                        <td>{{ building.name }}</td>
+                        <td>{{ building.address }}</td>
+                        <td>{{ building.floors }}</td>
+                        <td>{{ building.people|length }}</td>
+                        <td>
+                            <a href="{{ path('app_building_show', { id: building.id }) }}" class="btn btn-sm btn-primary">
+                                Voir
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucun bâtiment trouvé.</p>
+    {% endif %}
+</div>
+{% endblock %}

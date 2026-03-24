@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ building.name }}{% endblock %}
+
+{% block body %}
+<div class="container">
+    <a href="{{ path('app_building_index') }}" class="btn btn-secondary mb-3">Retour</a>
+
+    <h1>{{ building.name }}</h1>
+    <p><strong>Adresse :</strong> {{ building.address }}</p>
+    <p><strong>Étages :</strong> {{ building.floors }}</p>
+
+    <h2>Personnes ({{ building.people|length }})</h2>
+    {% if building.people %}
+        <ul class="list-group">
+            {% for person in building.people %}
+                <li class="list-group-item">
+                    {{ person.firstName }} {{ person.lastName }} - {{ person.email }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucune personne dans ce bâtiment.</p>
+    {% endif %}
+</div>
+{% endblock %}
